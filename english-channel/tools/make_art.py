@@ -34,7 +34,8 @@ def episode_art(ep_dir):
 def channel_art():
     out = os.path.join(C.ROOT, "channel")
     scene = scenes.the_wrong_train(2560, 1440, supersample=1)
-    frames.banner(scene).save(os.path.join(out, "banner.png"))
+    frames.banner(scene).save(os.path.join(out, "banner.jpg"), quality=92)
+    frames.logo().resize((150, 150)).save(os.path.join(out, "watermark.png"))
     frames.logo().save(os.path.join(out, "logo.png"))
     print(f"Banner and logo saved in {out}")
 
