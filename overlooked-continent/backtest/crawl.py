@@ -161,6 +161,34 @@ def channels(reverse=False):
         yt.pause()
 
 
+def about(reverse=False, everyone=False):
+    """Join date and total views (for channels whose /videos page did not show their whole history,
+    or for every channel with everyone=True)."""
+    out = os.path.join(DATA, "about.jsonl")
+    rows = [json.loads(l) for l in open(os.path.join(DATA, "channels.jsonl"))]
+    queue = [r["channel_id"] for r in rows if "error" not in r and (everyone or len(r["videos"]) >= 30)]
+    if reverse:
+        queue = queue[::-1]
+    print(f"{len(queue)} channels in queue", flush=True)
+    for cid in queue:
+        if cid in done_keys(out, "channel_id"):
+            continue
+        rec = {"channel_id": cid}
+        try:
+            page = yt.fetch(f"https://www.youtube.com/channel/{cid}/about?hl=en&gl=US")
+            m = re.search(r'"joinedDateText":\{"content":"Joined ([^"]+)"', page)
+            rec["joined"] = m.group(1) if m else None
+            m = re.search(r'"viewCountText":"([\d,]+) views?"', page)
+            rec["total_views"] = int(m.group(1).replace(",", "")) if m else None
+        except Exception as e:  # noqa: BLE001
+            rec["error"] = str(e)[:200]
+        with open(out, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        yt.pause()
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
-    {"search": search, "channels": channels, "channels-reverse": lambda: channels(True)}[sys.argv[1]]()
+    {"search": search, "channels": channels, "channels-reverse": lambda: channels(True),
+     "about": about, "about-reverse": lambda: about(True),
+     "about-all": lambda: about(False, True), "about-all-reverse": lambda: about(True, True)}[sys.argv[1]]()

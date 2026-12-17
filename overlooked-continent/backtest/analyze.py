@@ -10,6 +10,9 @@ import math
 import os
 import re
 import statistics as st
+from datetime import date, datetime
+
+CRAWL_DATE = date(2026, 12, 17)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -62,6 +65,21 @@ def load():
     return list(rows.values())
 
 
+def load_about():
+    out = {}
+    path = os.path.join(DATA, "about.jsonl")
+    if os.path.exists(path):
+        for line in open(path):
+            r = json.loads(line)
+            if r.get("joined"):
+                try:
+                    r["join_age"] = (CRAWL_DATE - datetime.strptime(r["joined"], "%b %d, %Y").date()).days
+                except ValueError:
+                    r["join_age"] = None
+            out[r["channel_id"]] = r
+    return out
+
+
 def hours(videos, share):
     t = 0.0
     for v in videos:
@@ -70,7 +88,7 @@ def hours(videos, share):
     return t
 
 
-def describe(r):
+def describe(r, about=None):
     vids = [v for v in r["videos"] if (v["length_s"] or 0) >= 480 and v["age"]]
     if len(vids) < 3:
         return None
@@ -81,9 +99,17 @@ def describe(r):
     oldest = max(v["age"] for v in vids)
     newest = min(v["age"] for v in vids)
     age = (oldest[0] + oldest[1]) / 2
+    join_age = (about or {}).get("join_age")
+    age_source = "first long video"
+    if not complete:
+        if join_age is None:
+            return None
+        age, age_source = join_age, "join date (upper bound)"
     span_weeks = max(1.0, (age - (newest[0] + newest[1]) / 2) / 7)
     return {
         "channel_id": r["channel_id"], "channel": r["channel"], "subs": r["subs"],
+        "join_age": join_age, "age_source": age_source,
+        "new_account": join_age is not None and join_age <= 365,
         "n_long": len(vids), "complete": complete, "age_days": age, "age_is_lower_bound": not complete,
         "place_share": place, "english": ascii_share >= 0.8,
         "long_views": sum(v["views"] or 0 for v in vids),
@@ -131,13 +157,22 @@ def table(chs, label):
 
 
 def main():
-    rows = [d for d in (describe(r) for r in load()) if d]
-    lane = [x for x in rows if x["english"] and x["place_share"] >= 0.30]
-    young = [x for x in lane if x["age_days"] <= 365]
-    print(f"Channels read: {len(rows)} with 3+ long videos; in the lane (English, 30%+ titles name a US/Canada place):"
-          f" {len(lane)}; first long video within a year: {len(young)}")
+    about = load_about()
+    raw = load()
+    rows = [d for d in (describe(r, about.get(r["channel_id"])) for r in raw) if d]
+    lane_all = [x for x in rows if x["english"] and x["place_share"] >= 0.30]
+    lane = [x for x in lane_all if x["new_account"]]
+    print(f"Channels read: {len(raw)}; usable (3+ long videos, age known): {len(rows)}; in the lane (English, 30%+"
+          f" titles name a US/Canada place): {len(lane_all)}; of those, accounts created in the last year: {len(lane)}"
+          f" (older accounts left out: {len(lane_all) - len(lane)})")
     res = {"lane": table(lane, "North American places lane"), "all_english": table(
-        [x for x in rows if x["english"]], "All English channels found (any topic), for comparison")}
+        [x for x in rows if x["english"] and x["new_account"]], "All English new accounts found (any topic), for comparison")}
+    print("\nSensitivity (lane): channels with 1,000 subs and estimated 4,000 hours if viewers watch 20% / 30% / 40%"
+          " of each video:")
+    for c in res["lane"]:
+        if c["n"]:
+            print(f"- {c['cohort'][0]}–{c['cohort'][1]} days: {c['both_hours20']} / {c['both']} / {c['both_hours40']}"
+                  f" of {c['n']}")
 
     # what separates winners from the rest (lane, 31-365 days)
     pool = [x for x in lane if 31 <= x["age_days"] <= 365 and x["subs"] is not None]
@@ -161,7 +196,7 @@ def main():
     print("\nTop young channels in the lane:")
     for x in sorted([x for x in lane if x["age_days"] <= 180], key=lambda x: -(x["subs"] or 0))[:12]:
         print(f"- {x['channel']}: {x['subs']} subs, {x['n_long']} long videos, best {x['best_views']:,}, "
-              f"~{x['age_days']:.0f} days{' (at least)' if x['age_is_lower_bound'] else ''}; e.g. {x['sample_titles'][0]!r}")
+              f"~{x['age_days']:.0f} days ({x['age_source']}), joined {x['join_age']} days ago; e.g. {x['sample_titles'][0]!r}")
     # pace: subscribers per day since the first long video
     young_pool = [x for x in lane if 14 <= x["age_days"] <= 180 and x["subs"] is not None]
     if young_pool:
