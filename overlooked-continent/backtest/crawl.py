@@ -4,7 +4,8 @@ Stage 1 (search): ~75 lane keywords, YouTube search sorted by UPLOAD DATE with t
 "this month" filter. Sorting by date, not relevance, pulls in channels whatever
 their views, so failures are counted too.
 
-Stage 2 (channels): each channel that had a video of 8+ minutes in stage 1. Reads
+Stage 2 (channels): each channel that had a video of 8+ minutes naming a US or
+Canadian place in stage 1. Reads
 the public /videos page: subscribers, video count and the latest ~30 long videos
 (title, views, age, length).
 
@@ -21,6 +22,7 @@ import sys
 import urllib.parse
 
 import yt
+from analyze import is_place
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -100,7 +102,7 @@ def channel_queue():
         for line in f:
             for v in json.loads(line)["videos"]:
                 cid = v["channel_id"]
-                if cid and cid not in seen and (v["length_s"] or 0) >= 480:
+                if cid and cid not in seen and (v["length_s"] or 0) >= 480 and is_place(v["title"]):
                     seen.add(cid)
                     queue.append((cid, v["channel"]))
     return queue
@@ -108,10 +110,11 @@ def channel_queue():
 
 def parse_channel(d):
     js = json.dumps(d)
-    subs = None
-    m = re.search(r'"accessibilityLabel": "([^"]*?)\s*subscribers?', js)
+    subs, subs_text = None, None
+    m = re.search(r'"accessibilityLabel": "([^"]*?subscribers?)', js)
     if m:
-        subs = yt.parse_count(m.group(1).split(",")[-1].strip())
+        subs_text = m.group(1).split(",")[-1].strip()
+        subs = yt.parse_count(subs_text)
     vc = None
     m = re.search(r'([\d,]+) videos?"', js)
     if m:
@@ -129,8 +132,9 @@ def parse_channel(d):
             length = yt.parse_length(b.get("text", "")) or length
         views = yt.parse_count(parts[0]) if parts else None
         age = yt.age_days(parts[1]) if len(parts) > 1 else None
-        videos.append({"id": lk.get("contentId"), "title": title, "views": views, "age": age, "length_s": length})
-    return {"subs": subs, "video_count": vc, "videos": videos}
+        videos.append({"id": lk.get("contentId"), "title": title, "views": views, "views_text": parts[0] if parts else None,
+                       "age": age, "length_s": length})
+    return {"subs": subs, "subs_text": subs_text, "video_count": vc, "videos": videos}
 
 
 def channels(reverse=False):

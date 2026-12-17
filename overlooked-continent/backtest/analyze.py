@@ -162,6 +162,24 @@ def main():
     for x in sorted([x for x in lane if x["age_days"] <= 180], key=lambda x: -(x["subs"] or 0))[:12]:
         print(f"- {x['channel']}: {x['subs']} subs, {x['n_long']} long videos, best {x['best_views']:,}, "
               f"~{x['age_days']:.0f} days{' (at least)' if x['age_is_lower_bound'] else ''}; e.g. {x['sample_titles'][0]!r}")
+    # pace: subscribers per day since the first long video
+    young_pool = [x for x in lane if 14 <= x["age_days"] <= 180 and x["subs"] is not None]
+    if young_pool:
+        rates = sorted(x["subs"] / x["age_days"] for x in young_pool)
+        n = len(young_pool)
+        print(f"\n### Pace (lane, first video 14–180 days ago, n={n})\n")
+        print("| Subscribers per day so far | Channels | Meaning |")
+        print("|---|---|---|")
+        for lo, hi, meaning in [(0, 1, "under 1 a day: 1,000 subs would take 3+ years"),
+                                (1, 5.5, "1–5 a day: 1,000 subs in 6 months to 3 years"),
+                                (5.5, 11.1, "5–11 a day: 1,000 subs in 3–6 months"),
+                                (11.1, 33.3, "11–33 a day: 1,000 subs in 1–3 months"),
+                                (33.3, 1e9, "33+ a day: 1,000 subs inside a month")]:
+            k = sum(lo <= r < hi for r in rates)
+            a, b = wilson(k, n)
+            print(f"| {lo:g}–{hi:g} | {k} ({100 * k / n:.0f}%, {100 * a:.0f}–{100 * b:.0f}%) | {meaning} |")
+        res["pace"] = {"n": n, "median_subs_per_day": st.median(rates)}
+        print(f"\nMedian: {st.median(rates):.2f} subscribers a day.")
     res["winners"] = len(win)
     res["rest"] = len(rest)
     with open(os.path.join(DATA, "results.json"), "w") as f:

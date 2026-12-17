@@ -65,14 +65,15 @@ def search_sp(sort_upload=True, upload=4, video_only=True):
 
 
 def parse_count(s):
-    """'1.2K subscribers' -> 1200, '3,456 views' -> 3456, 'No views' -> 0."""
+    """'1.2K subscribers', '9.55 thousand subscribers', '3,456 views', 'No views' -> int."""
     s = (s or "").replace(",", "").strip()
     if s.lower().startswith("no "):
         return 0
-    m = re.match(r"([\d.]+)\s*([KMB]?)", s)
+    m = re.match(r"([\d.]+)\s*(K|M|B|thousand|million|billion)?\b", s, re.I)
     if not m:
         return None
-    return int(round(float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]))
+    mult = {"": 1, "k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}
+    return int(round(float(m.group(1)) * mult[(m.group(2) or "").lower()]))
 
 
 def parse_length(s):
