@@ -816,5 +816,39 @@
   "date": "2019-03-13",
   "key": "caribou",
   "file": "caribou.jpg"
+ },
+ {
+  "title": "File:Gray Wolf in Minnesota.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gray_Wolf_in_Minnesota.jpg/1920px-Gray_Wolf_in_Minnesota.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray_Wolf_in_Minnesota.jpg",
+  "w": 2002,
+  "h": 1480,
+  "mime": "image/jpeg",
+  "license": "CC BY 2.0",
+  "artist": "Derek Bakken from Minneapolis, MN",
+  "desc": "A captive Gray Wolf at the Wildlife Science Center in Minnesota.",
+  "date": "2006-03-28 23:38",
+  "queries": [
+   "gray wolf snow"
+  ],
+  "key": "wolf_mn_a",
+  "file": "wolf_mn_a.jpg"
+ },
+ {
+  "title": "File:Gray Wolf in Minnesota 2.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Gray_Wolf_in_Minnesota_2.jpg/1920px-Gray_Wolf_in_Minnesota_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray_Wolf_in_Minnesota_2.jpg",
+  "w": 1930,
+  "h": 1489,
+  "mime": "image/jpeg",
+  "license": "CC BY 2.0",
+  "artist": "Derek Bakken from Minneapolis, MN",
+  "desc": "A captive Gray Wolf at the Wildlife Science Center in Minnesota.",
+  "date": "2006-03-28 23:38",
+  "queries": [
+   "gray wolf snow"
+  ],
+  "key": "wolf_mn_b",
+  "file": "wolf_mn_b.jpg"
  }
 ]

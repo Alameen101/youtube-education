@@ -66,12 +66,12 @@ def load_credits(ep):
                 artist = "Wikimedia Commons"
             lic = r.get("license") or ""
             short = "" if lic.lower().startswith(("public", "pd")) else f" ({lic})"
-            cred[f"img:{r['key']}"] = {"line": f"Photo: {artist[:60]}{short}", "title": r["title"][5:],
+            cred[f"img:{r["key"]}"] = {"line": f"Image: {artist[:60]}{short}", "title": r["title"][5:],
                                        "page": r.get("page"), "license": lic, "artist": artist}
     npsc = os.path.join(ep, "media", "nps", "credits.json")
     if os.path.exists(npsc):
         for r in json.load(open(npsc)):
-            cred[f"nps:{r['file']}"] = {"line": f"Photo: {r['credit']}", "title": r["desc"], "page": r["source"],
+            cred[f"nps:{r["file"]}"] = {"line": f"Image: {r["credit"]}", "title": r["desc"], "page": r["source"],
                                         "license": r["license"], "artist": r["credit"]}
     return cred
 
@@ -279,7 +279,7 @@ def build(ep, only=None):
     total = t_video
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a",
                     "-vf", f"fade=t=in:st=0:d=0.6,fade=t=out:st={total - 1.2:.2f}:d=1.2", "-c:v", "libx264",
-                    "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", f"{total:.2f}",
+                    "-preset", "slow", "-crf", "23", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", f"{total:.2f}",
                     "-movflags", "+faststart", final], check=True)
 
     # ---- subtitles, chapters, credits

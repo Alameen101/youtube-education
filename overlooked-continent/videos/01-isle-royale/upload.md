@@ -32,6 +32,7 @@ Rolf Peterson, "Wolves attack moose" (CC BY 3.0)
 Tony Webster, Isle Royale trail, shore, Siskowit Mine, Mott Island and Ranger III photos (CC BY 2.0)
 James St. John, basalt and native copper photos (CC BY 2.0)
 Superior National Forest, "Lynx" (CC BY 2.0)
+Derek Bakken, "Gray Wolf in Minnesota" photos (CC BY 2.0)
 Paul Asman, woodland caribou (CC BY 4.0)
 Maps and graphics: Overlooked Continent. Coastline data: GSHHG.
 
