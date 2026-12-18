@@ -178,6 +178,10 @@
    "gfx:map_ice_1940s"
   ],
   [
+   2,
+   "img:lake_ice"
+  ],
+  [
    4,
    "img:wolves_attack"
   ],
@@ -285,6 +289,10 @@
   ],
   [
    10,
+   "img:frozen_miners"
+  ],
+  [
+   12,
    "gfx:map_ice_1997"
   ],
   [
@@ -387,10 +395,6 @@
   ],
   [
    21,
-   "nps:Wolf-Moose_Population_2019_3.jpg"
-  ],
-  [
-   22,
    "nps:ISRO_Web_Petroelje_-Tyler_Wolf-Research_Scat_Sampling_Cluster_Site_Megan-Petersohn_Cara_Ratterman_1.JPG"
   ],
   [
@@ -522,6 +526,10 @@
   [
    25,
    "gfx:n_2"
+  ],
+  [
+   26,
+   "img:frozen_shore_b"
   ],
   [
    27,
