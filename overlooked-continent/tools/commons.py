@@ -21,12 +21,17 @@ OK = re.compile(r"^(public domain|pd|cc0|cc by \d|cc-by-\d|cc by \d\.\d|cc-by \d
 
 def get(params):
     url = API + "?" + urllib.parse.urlencode({**params, "format": "json"})
-    for k in range(5):
+    for k in range(6):
         r = subprocess.run(["curl", "-sS", "-m", "60", "-A", UA, url], capture_output=True, text=True)
         try:
-            return json.loads(r.stdout)
+            d = json.loads(r.stdout)
         except json.JSONDecodeError:
             time.sleep(10 * (k + 1))
+            continue
+        if "error" in d:
+            time.sleep(15 * (k + 1))
+            continue
+        return d
     raise RuntimeError("Commons API failed: " + r.stdout[:200])
 
 
@@ -90,3 +95,25 @@ if __name__ == "__main__":
             r["file"] = os.path.basename(dest)
         json.dump(rows, open(sys.argv[2], "w"), indent=1)
         print("downloaded", len(rows))
+
+
+def search(query, limit=40):
+    d = get({"action": "query", "list": "search", "srsearch": query, "srnamespace": "6", "srlimit": str(limit)})
+    time.sleep(1.5)
+    return [r["title"] for r in d["query"]["search"]]
+
+
+if __name__ == "__main__" and sys.argv[1] == "search":
+    # python commons.py search out.json "query one" "query two" ...
+    titles, by_q = [], {}
+    for q in sys.argv[3:]:
+        t = search(q)
+        by_q[q] = t
+        titles += t
+    rows = [r for r in info(sorted(set(titles))) if r["mime"] in ("image/jpeg", "image/png", "image/tiff")]
+    keep = [r for r in rows if OK.match(r["license"] or "") and "sa" not in (r["license"] or "").lower()
+            and (r["w"] or 0) >= 1200]
+    for r in keep:
+        r["queries"] = [q for q, t in by_q.items() if r["title"] in t]
+    json.dump(keep, open(sys.argv[2], "w"), indent=1)
+    print(f"{len(set(titles))} found, {len(keep)} usable")

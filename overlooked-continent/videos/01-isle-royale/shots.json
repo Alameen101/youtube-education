@@ -1,0 +1,56 @@
+{
+  "_help": "Each shot: [sentence, asset]. sentence = index of the sentence in that part where the shot starts (x.5 = halfway through it; -1 = chapter card before the narration). Assets: img:<key> (media/img, credits in media/selected.json), nps:<file> (media/nps, credits in media/nps/credits.json), gfx:<name> (media/gfx, our own).",
+  "01": [
+    [0, "img:lake_ice"], [1, "nps:ISRO_wolf_snow_winter.jpg"], [2, "img:wolf_snow_usfws"], [3, "img:wolves_attack"],
+    [4, "gfx:n_2"], [5, "gfx:family"], [8, "img:moose_snow_bull"], [9, "img:moose_swim_rh"],
+    [10, "gfx:map_lake"], [11, "gfx:t_questions"], [14, "img:view_franklin"]
+  ],
+  "02": [
+    [-1, "gfx:chapter_2"], [0, "gfx:map_continent"], [1, "gfx:map_island"], [2, "gfx:map_distances"],
+    [3, "img:french_map"], [4, "img:trail"], [5, "img:seaplane_man"], [6, "img:frozen_shore_b"],
+    [7, "img:basalt"], [8, "img:shore"], [9, "img:minong_trail"], [10, "img:view_franklin"],
+    [11, "img:siskiwit_bay"], [12, "img:copper_cobble"], [13, "gfx:t_minong"], [14, "img:siskowit_mine"],
+    [15, "gfx:n_1940"], [16, "img:mott"], [17, "img:lynx"], [17.5, "img:caribou"], [18, "img:views_b"],
+    [19, "gfx:t_nobears"], [21, "img:moose_swim_antlers"], [23, "img:moose_swim_rh"],
+    [24, "nps:rsz_isro_morrissey_kelly_moose_battle_younger_bulls_velvet_cropped.jpg"], [25, "img:moose_lamar"],
+    [26, "img:moose_deep_snow"], [27, "img:paintbrush"], [28, "nps:rsz_isro_cow_and_calf_moose_grazing_in_water.jpg"],
+    [29, "img:isro3842"], [30, "img:moose_storm"], [31, "img:frozen_shore_a"]
+  ],
+  "03": [
+    [-1, "gfx:chapter_3"], [0, "gfx:map_ice_1940s"], [4, "img:wolves_attack"], [5, "img:moose_snow_bull"],
+    [6, "nps:Photo-05-wolf-in-branches_1.jpg"], [9, "img:wolf_howl_yell"], [10, "nps:ISRO_wolf_snow_winter.jpg"],
+    [11, "img:wolf_snow_usfws"], [12, "gfx:map_lake"], [13, "img:frozen_miners"], [14, "gfx:n_1958"],
+    [16, "img:lake_ice"], [17, "gfx:seesaw"], [19, "nps:WolfPupsMum.jpg"], [20, "img:wolves_attack"],
+    [21, "img:moose_deep_snow"], [22, "nps:Photo-05-wolf-in-branches_1.jpg"], [23, "gfx:n_50"],
+    [24, "nps:Wolf-Moose_Population_2019_2.jpg"]
+  ],
+  "04": [
+    [-1, "gfx:chapter_4"], [0, "gfx:t_parvo"], [3, "nps:WolfPupsMum.jpg"], [4, "gfx:n_12"], [5, "img:trail"],
+    [6, "nps:Wolf-Moose_Population_2019_3.jpg"], [7, "nps:ISRO_wolf_snow_winter.jpg"], [8, "img:wolf_snow_usfws"],
+    [9, "img:wolf_howl_yell"], [10, "gfx:map_ice_1997"], [13, "gfx:t_m93"], [15, "img:wolf_snow_usfws"],
+    [17, "img:wolf_howl_yell"], [18, "gfx:n_34"], [19, "img:view_franklin"],
+    [20, "nps:Photo-05-wolf-in-branches_1.jpg"], [22, "img:frozen_shore_b"]
+  ],
+  "05": [
+    [-1, "gfx:chapter_5"], [0, "img:frozen_shore_a"], [1, "gfx:map_ice_fewer"], [3, "img:siskowit_mine"],
+    [5, "img:lake_ice"], [7, "img:wolf_snow_usfws"], [9, "gfx:n_2"], [10, "gfx:family"],
+    [11, "img:moose_swim_antlers"], [12, "gfx:n_1600"], [13, "img:moose_deep_snow"], [14, "img:trail"],
+    [15, "img:moose_snow_bull"], [16, "img:moose_storm"], [17, "gfx:t_question"], [21, "img:mott"],
+    [22, "nps:ISRO_Web_Petroelje_-Tyler_Wolf-Research_Scat_Sampling_Cluster_Site_Megan-Petersohn_Cara_Ratterman_1.JPG"],
+    [23, "nps:Wolf-Moose_Population_2019_2.jpg"], [24, "gfx:n_2018"], [26, "img:frozen_miners"]
+  ],
+  "06": [
+    [-1, "gfx:chapter_6"], [0, "gfx:map_relocation"], [1, "img:vet_gray"],
+    [1.5, "nps:ISRO_JacobWFrank_NPS_First_Wolf_Relocation_Release_Running_Out_Resized.jpg"],
+    [2, "img:modis_2019"], [3, "gfx:map_walk_home"], [3.6, "nps:ISRO_Web_Wolf_F003_Tracking_2019_960x540.jpg"],
+    [4, "img:vet_black"], [5, "img:wolf_016_transport"], [6, "nps:ISRO_Wolf-Relocation_locations.png"],
+    [7, "img:caribou"], [8, "img:wolf_016_collar"], [9, "gfx:n_19"], [10, "img:wolf_crate_009"],
+    [11, "img:wolf_howl_yell"], [12, "img:wolf_snow_usfws"], [13, "nps:GH013089_m19-release-3-0f-4cropped.jpg"],
+    [14, "nps:ISRO_NPS_Frank-Jacob-W_Mammal_Beaver_3.jpg"], [14.5, "nps:rsz_isro_cow_and_calf_moose_grazing_in_water.jpg"],
+    [15, "nps:ISRO_Web_Wolf_Pups_Trail-Cam_9-29-19_1.JPG"], [16, "gfx:n_28"], [17, "img:iss"],
+    [18, "nps:Wolf-Moose_Population_2019_3.jpg"], [19, "img:view_franklin"], [20, "gfx:map_ferries"],
+    [20.5, "img:ranger3"], [21, "img:minong_trail"], [22, "img:shore"], [23, "gfx:map_ice_1940s"],
+    [25, "nps:Wolf-Moose_Population_2019_2.jpg"], [27, "img:moose_swim_rh"], [29, "img:siskiwit_bay"],
+    [30, "img:wolf_howl_peaco"], [31, "gfx:end"]
+  ]
+}
