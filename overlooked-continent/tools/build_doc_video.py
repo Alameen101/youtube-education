@@ -35,6 +35,7 @@ LEAD = 1.6         # chapter card before parts 2-6
 TAIL = 0.5         # breath after each part
 END_HOLD = 8.0     # end card after the last part (YouTube end screen needs 5-20 s)
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+ON_SCREEN_CREDITS = False   # credits go in the video description instead (required for CC BY photos)
 
 
 class Sent:
@@ -237,7 +238,7 @@ def build(ep, only=None):
             idx, (asset, L, graphic) = j
             still = os.path.join(work, f"{part}_{idx:03d}.jpg")
             clip = os.path.join(work, f"{part}_{idx:03d}.mp4")
-            make_still(asset_path(ep, asset), still, None if graphic else credits.get(asset, {}).get("line"), graphic)
+            make_still(asset_path(ep, asset), still, None if graphic or not ON_SCREEN_CREDITS else credits.get(asset, {}).get("line"), graphic)
             motion = MOTIONS[(idx + pi) % len(MOTIONS)]
             extra = XF if idx < len(jobs) - 1 else 0.0
             render_clip(still, clip, L + extra, motion, graphic)
@@ -277,10 +278,15 @@ def build(ep, only=None):
                     aud], check=True)
     final = os.path.join(out_dir, "video.mp4" if not only else f"preview_{'_'.join(parts)}.mp4")
     total = t_video
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a",
-                    "-vf", f"fade=t=in:st=0:d=0.6,fade=t=out:st={total - 1.2:.2f}:d=1.2", "-c:v", "libx264",
-                    "-preset", "slow", "-crf", "23", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", f"{total:.2f}",
-                    "-movflags", "+faststart", final], check=True)
+    # two-pass encode at about 2.6 Mbit/s keeps a 15-minute video near 300 MB (under 400 MB to send)
+    vf = f"fade=t=in:st=0:d=0.6,fade=t=out:st={total - 1.2:.2f}:d=1.2"
+    plog = os.path.join(work, "x264")
+    common = ["-vf", vf, "-c:v", "libx264", "-preset", "medium", "-b:v", "2600k", "-tune", "stillimage",
+              "-pix_fmt", "yuv420p", "-passlogfile", plog]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, *common, "-pass", "1", "-an", "-f", "null", "/dev/null"],
+                   check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", *common,
+                    "-pass", "2", "-c:a", "copy", "-t", f"{total:.2f}", "-movflags", "+faststart", final], check=True)
 
     # ---- subtitles, chapters, credits
     def fmt(t):
