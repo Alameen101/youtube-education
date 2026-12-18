@@ -6,9 +6,9 @@ others 20; that is a correlation, not proof that longer videos cause growth.)
 
 ## Length and voice
 
-- **Length:** 12–15 minutes. About **2,000–2,400 words** of script: the AI33 clone of Voice 2.3 at
-  speed 0.90 reads about 165 words a minute (estimated from tests at 0.80 and 1.00; check against
-  the first finished voiceover).
+- **Length:** 12–15 minutes. About **1,700–2,000 words** of script. Measured on video 1: the AI33
+  clone of Voice 2.3 at speed 0.90 reads **139 words a minute** (2,095 words came to 15.0 minutes
+  of voice).
 - **Voice:** one AI voice, the same in every video. Female, American accent, calm, mid-range to
   slightly low pitch, documentary style: not dramatic. Chosen to stand out, since most channels in
   this genre use a male narrator. Never a clone of a real person's voice. Check that the voice

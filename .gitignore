@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 english-channel/episodes/*/output/
 english-channel/episodes/*/audio/
+overlooked-continent/videos/*/audio/
