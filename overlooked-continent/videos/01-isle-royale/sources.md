@@ -42,8 +42,11 @@ the script uses the wording that fits both.
   descendants inbred; moose about 1,600 in 2017, tripled in a decade; plan proposed December
   2016; about 28 wolves after the 2021–2022 winter study)
 
-## Not from these pages
+- Midcontinent Rift System: https://en.wikipedia.org/wiki/Midcontinent_Rift_System
+  (the continent began to split about 1.1 billion years ago; the rift's volcanic rock is exposed
+  on Isle Royale)
 
-- "More than a billion years ago" for the lava flows: standard geology of the Lake Superior
-  (Midcontinent) rift. The pages above say "Precambrian" only. Check before upload, or say
-  "hundreds of millions of years ago".
+Extra details used in the second draft: packs of four to eight (NPS wolves page); M93's pack of
+ten, 34 pups over eight years (Wikipedia, Wolves and moose); birch and aspen replaced by balsam
+fir, moose eating snow and lichen, the 2014 review against introducing wolves (Wikipedia, Wolves
+and moose); net guns from helicopters, 15 Michipicoten caribou moved (NPS relocation article).
