@@ -53,7 +53,7 @@ Isle Royale, Isle Royale wolves, Isle Royale moose, wolves and moose, Lake Super
 
 | Setting | Value |
 |---|---|
-| Thumbnail | `thumbnail/thumbnail.jpg` |
+| Thumbnail | `thumbnail/thumbnail_ai.jpg` (picture made with ChatGPT, text added by us). Backup for Test & compare: `thumbnail/thumbnail.jpg` (real NPS photo). |
 | Playlist | (none yet) |
 | Audience | No, it's not made for kids |
 | Altered or synthetic content ("AI use") | No. The pictures are real photos, maps and graphics; no realistic AI images. The synthetic narration is stated in the description. |
