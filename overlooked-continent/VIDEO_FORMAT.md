@@ -1,12 +1,12 @@
 # Overlooked Continent: video format
 
-Every episode follows this format. Based on the December 2026 backtest of 326 new channels in this
-lane (`backtest/REPORT.md`): winners publish long videos (median 26 minutes), name the place in the
-title, and keep going.
+Every episode follows this format. Length is the owner's choice: 15 to 18 minutes. (In the
+December 2026 backtest, `backtest/REPORT.md`, winners' videos had a median of 26 minutes and the
+others 20; that is a correlation, not proof that longer videos cause growth.)
 
 ## Length and voice
 
-- **Length:** 22–26 minutes. About **3,300–3,800 words** of script at 140–150 words a minute.
+- **Length:** 15–18 minutes, never more. About **2,200–2,600 words** of script at 140–150 words a minute.
 - **Voice:** one AI voice, the same in every video. Male, American accent, calm, mid-to-low pitch,
   documentary style: not dramatic, not a movie-trailer voice. Never a clone of a real person's
   voice. Check that the voice tool's terms allow use in monetized videos.
@@ -17,14 +17,16 @@ title, and keep going.
 
 | Part | Time | What happens |
 |---|---|---|
-| 1. Cold open | 0:00–0:45 | The single most surprising TRUE fact about the place, shown on a real photo or map. End on the question the video will answer. No "welcome to the channel". |
-| 2. Subscribe line | about 0:45–1:00 | One short honest line: "If you like stories about real places nobody talks about, subscribe: there's a new one every few days." |
-| 3. Where it is | 1:00–3:00 | Our own map: zoom from North America to the place. Size, how you get there, what it looks like. |
-| 4. How it came to be | 3:00–7:00 | Geology, first peoples, first records. How the place formed. |
-| 5. The main story, part 1 | 7:00–13:00 | The central events, in order. End the chapter on an open question. |
-| 6. The main story, part 2 | 13:00–19:00 | The turning point and what it changed. |
-| 7. Today | 19:00–23:00 | What the place is like now, the latest facts, what a visitor sees. |
-| 8. Ending | 23:00–24:30 | Answer the question from the cold open in one or two sentences. Then: "Which place should we cover next? Tell us in the comments." Subscribe line again. End screen with the next video. |
+| 1. Cold open | 0:00–0:40 | The single most surprising TRUE fact about the place, shown on a real photo or map. End on the question the video will answer. No "welcome to the channel". |
+| 2. Subscribe line | 0:40–0:50 | One short honest line: "If you like stories about real places nobody talks about, subscribe: there's a new one every few days." |
+| 3. Where it is | 0:50–2:00 | Our own map: zoom from North America to the place. Size, how you get there, what it looks like. |
+| 4. How it came to be | 2:00–4:30 | Geology, first peoples, first records. How the place formed. |
+| 5. The main story, part 1 | 4:30–8:30 | The central events, in order. End the chapter on an open question. |
+| 6. The main story, part 2 | 8:30–12:30 | The turning point and what it changed. |
+| 7. Today | 12:30–15:00 | What the place is like now, the latest facts, what a visitor sees. |
+| 8. Ending | 15:00–16:00 | Answer the question from the cold open in one or two sentences. Then: "Which place should we cover next? Tell us in the comments." Subscribe line again. End screen with the next video. |
+
+About 16 minutes in total; up to 18 if the story needs it.
 
 Each chapter gets a title card and a YouTube chapter timestamp in the description.
 
