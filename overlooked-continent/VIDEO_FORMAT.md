@@ -7,8 +7,9 @@ others 20; that is a correlation, not proof that longer videos cause growth.)
 ## Length and voice
 
 - **Length:** 15–18 minutes, never more. About **2,200–2,600 words** of script at 140–150 words a minute.
-- **Voice:** one AI voice, the same in every video. Male, American accent, calm, mid-to-low pitch,
-  documentary style: not dramatic, not a movie-trailer voice. Never a clone of a real person's
+- **Voice:** one AI voice, the same in every video. Female, American accent, calm, mid-range to
+  slightly low pitch, documentary style: not dramatic. Chosen to stand out, since most channels in
+  this genre use a male narrator. Never a clone of a real person's
   voice. Check that the voice tool's terms allow use in monetized videos.
 - **AI label on upload:** No. A synthetic narrator over real pictures doesn't need it. Never use
   AI-generated footage that looks like a real place or event.
