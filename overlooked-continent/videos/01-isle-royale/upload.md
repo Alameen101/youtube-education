@@ -1,6 +1,6 @@
 # Video 1 upload: Isle Royale
 
-Files: the video (`isle-royale.mp4`), `thumbnail/thumbnail.jpg`, `subtitles.en.srt`.
+Files: the video (`output/isle-royale-final.mp4`), the thumbnail `thumbnail/thumbnail_ai.jpg`, and `subtitles.en.srt`.
 
 ## Title
 
@@ -56,7 +56,7 @@ Isle Royale, Isle Royale wolves, Isle Royale moose, wolves and moose, Lake Super
 | Thumbnail | `thumbnail/thumbnail_ai.jpg` (picture made with ChatGPT, text added by us). Backup for Test & compare: `thumbnail/thumbnail.jpg` (real NPS photo). |
 | Playlist | (none yet) |
 | Audience | No, it's not made for kids |
-| Altered or synthetic content ("AI use") | No. The pictures are real photos, maps and graphics; no realistic AI images. The synthetic narration is stated in the description. |
+| Altered or synthetic content ("AI use") | No. The video itself uses real photos, maps and graphics. An AI-made thumbnail counts as production help, which YouTube says needs no label. The synthetic narration is stated in the description. |
 | Category | Education |
 | Video language | English |
 | Subtitles | Upload `subtitles.en.srt` (Subtitles → Add language → English → Upload file → With timing) |
